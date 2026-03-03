@@ -143,4 +143,7 @@ fastify.get('/api/test', async () => {
   return { status: 'OK' };
 });
 
-export default fastify;
+export default async (req, res) => {
+  await fastify.ready();
+  fastify.server.emit('request', req, res);
+};
